@@ -1,0 +1,10 @@
+{
+  "appId": "com.arzivemozoon.app",
+  "appName": "آرشیو مزون",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}
