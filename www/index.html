@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#713f5b">
+<meta name="description" content="آرشیو آفلاین الگوهای مزون و سوابق پرو">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
+<title>آرشیو مزون</title>
+</head>
+<body>
+<header class="top">
+  <div><h1>آرشیو مزون</h1><p>مدیریت کاورها، الگوها و سوابق پرو</p></div>
+  <span class="offline"><i></i> ذخیره‌سازی روی همین دستگاه</span>
+</header>
+<nav class="tabs" aria-label="بخش‌ها">
+  <button class="tab active" data-tab="dashboard">خانه</button>
+  <button class="tab" data-tab="covers">کاورها</button>
+  <button class="tab" data-tab="patterns">الگوها</button>
+  <button class="tab" data-tab="clients">مشتری‌ها</button>
+  <button class="tab" data-tab="backup">پشتیبان‌گیری</button>
+</nav>
+<main>
+<section id="dashboard" class="view active">
+  <h2>خلاصه آرشیو</h2>
+  <div class="stats">
+    <article><b id="statCovers">۰</b><span>کاور</span></article>
+    <article><b id="statPatterns">۰</b><span>الگو</span></article>
+    <article><b id="statClients">۰</b><span>مشتری</span></article>
+    <article><b id="statUsages">۰</b><span>سابقه پرو</span></article>
+  </div>
+  <h3>جست‌وجوی سراسری الگوها</h3>
+  <input id="globalSearch" placeholder="نام الگو، جلیقه، وست، سایز، متد یا نام کاور...">
+  <div id="searchResults" class="results"></div>
+  <div class="notice">اطلاعات و عکس‌ها در حافظه همین مرورگر ذخیره می‌شوند. برای جلوگیری از ازدست‌رفتن اطلاعات، مرتباً از بخش «پشتیبان‌گیری» خروجی بگیر.</div>
+</section>
+
+<section id="covers" class="view">
+  <div class="section-head"><h2>کاورها</h2><button class="primary" id="newCover">+ کاور جدید</button></div>
+  <input id="coverSearch" placeholder="جست‌وجوی نام، سایز یا توضیحات کاور">
+  <div id="coverList" class="cards"></div>
+</section>
+
+<section id="patterns" class="view">
+  <div class="section-head"><h2>الگوها</h2><button class="primary" id="newPattern">+ الگوی جدید</button></div>
+  <input id="patternSearch" placeholder="جست‌وجوی نام، دسته، متد، سایز یا کاور">
+  <div class="filters">
+    <select id="categoryFilter"><option value="">همه دسته‌ها</option></select>
+    <select id="methodFilter"><option value="">همه متدها</option></select>
+  </div>
+  <div id="patternList" class="cards"></div>
+</section>
+
+<section id="clients" class="view">
+  <div class="section-head"><h2>مشتری‌ها</h2><button class="primary" id="newClient">+ مشتری جدید</button></div>
+  <input id="clientSearch" placeholder="جست‌وجوی نام یا شماره تماس">
+  <div id="clientList" class="cards"></div>
+</section>
+
+<section id="backup" class="view">
+  <h2>پشتیبان‌گیری و بازیابی</h2>
+  <div class="panel">
+    <h3>دریافت نسخه پشتیبان</h3>
+    <p>تمام کاورها، الگوها، مشتری‌ها، سوابق پرو و عکس‌های ذخیره‌شده در فایل JSON قرار می‌گیرند.</p>
+    <button class="primary" id="exportBtn">دانلود فایل پشتیبان</button>
+  </div>
+  <div class="panel">
+    <h3>بازیابی اطلاعات</h3>
+    <p>فایل پشتیبان قبلی را انتخاب کن. بازیابی، اطلاعات فعلی را با اطلاعات فایل جایگزین می‌کند.</p>
+    <input type="file" id="importFile" accept="application/json,.json">
+    <label class="check"><input type="checkbox" id="replaceConfirm"> متوجه‌ام که اطلاعات فعلی جایگزین می‌شوند.</label>
+    <button class="danger" id="importBtn">بازیابی از فایل</button>
+  </div>
+  <div class="panel">
+    <h3>درباره پایگاه داده</h3>
+    <p>نام پایگاه داده: <code>ArziveMozoonDB</code></p>
+    <p>ذخیره‌سازی با IndexedDB و نسخه‌بندی ساختار داده انجام می‌شود. عکس‌ها به‌صورت Blob داخل پایگاه داده نگهداری می‌شوند.</p>
+  </div>
+</section>
+</main>
+
+<dialog id="editor">
+  <form method="dialog" id="editorForm">
+    <div class="modal-head"><h2 id="modalTitle">ثبت اطلاعات</h2><button class="icon-btn" value="cancel" aria-label="بستن">×</button></div>
+    <div id="modalBody"></div>
+    <div class="actions"><button type="button" class="ghost" id="cancelEditor">انصراف</button><button type="submit" class="primary">ذخیره</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="./db.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
