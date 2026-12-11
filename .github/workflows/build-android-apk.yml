@@ -37,14 +37,16 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           p = Path('android/app/src/main/AndroidManifest.xml')
-          s = p.read_text()
-          permission = '<uses-permission android:name="android.permission.READ_CONTACTS" />'
-          if permission not in s:
-              s = s.replace('<manifest', '<manifest', 1)
-              pos = s.find('>')
-              s = s[:pos+1] + '\\n    ' + permission + s[pos+1:]
-              p.write_text(s)
+          s = p.read_text(encoding='utf-8')
+          permission = '    <uses-permission android:name="android.permission.READ_CONTACTS" />'
+          if 'android.permission.READ_CONTACTS' not in s:
+              if '<application' not in s:
+                  raise SystemExit('AndroidManifest.xml: application tag not found')
+              s = re.sub(r'(?m)^\s*<application', permission + '\n    <application', s, count=1)
+              p.write_text(s, encoding='utf-8')
+          print('READ_CONTACTS permission is present')
           PY
 
       - name: Sync web assets
