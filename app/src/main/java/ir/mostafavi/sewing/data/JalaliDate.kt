@@ -30,30 +30,30 @@ object JalaliDate {
 
     /** Current device date, represented in the Persian calendar (yyyy/MM/dd). */
     fun today(): String {
-        val calendar = android.icu.util.PersianCalendar().apply {
+        val calendar = com.ibm.icu.util.PersianCalendar().apply {
             timeInMillis = System.currentTimeMillis()
         }
-        val year = calendar.get(android.icu.util.Calendar.YEAR)
-        val month = calendar.get(android.icu.util.Calendar.MONTH) + 1
-        val day = calendar.get(android.icu.util.Calendar.DAY_OF_MONTH)
+        val year = calendar.get(com.ibm.icu.util.Calendar.YEAR)
+        val month = calendar.get(com.ibm.icu.util.Calendar.MONTH) + 1
+        val day = calendar.get(com.ibm.icu.util.Calendar.DAY_OF_MONTH)
         return String.format(Locale.ROOT, "%04d/%02d/%02d", year, month, day)
     }
 
 
     /** Persian-calendar month for a delivery timestamp, formatted yyyy/MM. */
     fun monthOf(epochMillis: Long): String {
-        val calendar = android.icu.util.PersianCalendar().apply { timeInMillis = epochMillis }
-        val year = calendar.get(android.icu.util.Calendar.YEAR)
-        val month = calendar.get(android.icu.util.Calendar.MONTH) + 1
+        val calendar = com.ibm.icu.util.PersianCalendar().apply { timeInMillis = epochMillis }
+        val year = calendar.get(com.ibm.icu.util.Calendar.YEAR)
+        val month = calendar.get(com.ibm.icu.util.Calendar.MONTH) + 1
         return String.format(Locale.ROOT, "%04d/%02d", year, month)
     }
 
     /** Persian-calendar day for an event timestamp, formatted yyyy/MM/dd. */
     fun dateOf(epochMillis: Long): String {
-        val calendar = android.icu.util.PersianCalendar().apply { timeInMillis = epochMillis }
-        val year = calendar.get(android.icu.util.Calendar.YEAR)
-        val month = calendar.get(android.icu.util.Calendar.MONTH) + 1
-        val day = calendar.get(android.icu.util.Calendar.DAY_OF_MONTH)
+        val calendar = com.ibm.icu.util.PersianCalendar().apply { timeInMillis = epochMillis }
+        val year = calendar.get(com.ibm.icu.util.Calendar.YEAR)
+        val month = calendar.get(com.ibm.icu.util.Calendar.MONTH) + 1
+        val day = calendar.get(com.ibm.icu.util.Calendar.DAY_OF_MONTH)
         return String.format(Locale.ROOT, "%04d/%02d/%02d", year, month, day)
     }
 
